@@ -1,0 +1,55 @@
+/* Premium editorial media: consistent frames, original image content preserved. */
+:is(.top-picks__thumb,.ys-lead__image,.ys-square__image,.ys-feature__image,.ys-card__image,.product-card__image,.strategy-card__image,.resource-card__image,.story-card__image,.ys-conv__media) {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(145deg,var(--color-bg-soft),var(--color-surface));
+  box-shadow: 0 3px 12px #11162d12;
+  isolation: isolate;
+}
+:is(.top-picks__thumb,.ys-lead__image,.ys-square__image,.ys-feature__image,.ys-card__image,.product-card__image,.strategy-card__image,.resource-card__image,.story-card__image,.ys-conv__media) img {
+  display: block;
+  width: 100%; height: 100%; max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: cover; object-position: center;
+  border-radius: inherit !important;
+  transition: transform .35s ease;
+}
+.stories-index-card > img,.achievement-visual img {
+  display:block; width:100%; height:auto; aspect-ratio:16/9 !important;
+  max-height:none !important; object-fit:cover; object-position:center;
+  border-radius:12px !important; background:var(--color-bg-soft);
+  box-shadow:0 3px 12px #11162d12;
+}
+/* Text-bearing artwork must never lose its edges to a crop or hover zoom. */
+img:is([src*="vettri-investment.png"],[src*="tiruppur-knitwear-exports.png"],[src*="chennai-port-rice-exports.png"],[src*="manufacturing-productivity-summit.png"],[src*="local-business-growth-plan.png"],[src*="cash-flow-management.png"],[src*="tamilnadu-government-schemes.png"],[src*="gst-return-filing.png"],[src*="branding-marketing.png"],[src*="udyam-registration.png"],[src*="customer-communication.png"],[src*="tamilnadu-startup-support.png"],[src*="business-tax-compliance.png"]) {
+ object-fit:contain !important; object-position:center !important; transform:none !important; background:var(--color-bg-soft);
+}
+/* Detail pages show the entire original, including portrait posters. */
+.article__hero-image { width:100%; max-width:900px; margin:24px auto 32px; padding:0 12px; box-sizing:border-box; }
+.article__hero-image img,.abody__figure img { display:block; width:auto; max-width:100%; height:auto; max-height:min(85vh,850px) !important; aspect-ratio:auto !important; object-fit:contain !important; margin-inline:auto; border-radius:12px !important; }
+.article__hero-image img { box-shadow:0 5px 22px #11162d18; }
+@media (max-width:700px) {
+  .article__hero-image {padding:0 8px; margin-block:16px 24px;}
+  .article__hero-image img,.abody__figure img {max-height:none !important;}
+}
+@media (prefers-reduced-motion:reduce) { img {transition:none !important; transform:none !important;} }
+
+/* Final editorial refinements */
+.ys-lead__image,.ys-news-features .ys-feature__image{aspect-ratio:16/9!important;max-height:320px!important;width:100%;}
+.ys-lead__image img,.ys-news-features .ys-feature__image img{object-fit:contain!important;}
+.ys-news-features{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:28px;align-items:center;}
+.achv-rows .editorial-achievement{grid-template-columns:minmax(0,.75fr) minmax(0,1fr);align-items:center;gap:28px;}
+.achievement-visual img{max-height:250px!important;object-fit:contain!important;}
+.editorial-achievement:nth-child(n+2) .achievement-visual img{max-height:220px!important;}
+.achievement-summary h3{font-size:clamp(20px,2.3vw,30px);line-height:1.4;margin:0 0 12px;color:var(--color-ink);}
+.ys-featured__row .ys-square{flex:1 0 220px;max-width:none;}
+main img,.site-footer img,.site-header img{border-radius:12px;box-shadow:0 4px 14px #171b3620,inset 0 1px 0 #ffffff66;filter:contrast(1.02) saturate(1.04);}
+:is(.top-picks__thumb,.ys-lead__image,.ys-square__image,.ys-feature__image,.ys-card__image,.product-card__image,.strategy-card__image,.resource-card__image,.story-card__image,.achievement-visual){position:relative;overflow:hidden;border-radius:12px;}
+:is(.top-picks__thumb,.ys-lead__image,.ys-square__image,.ys-feature__image,.ys-card__image,.product-card__image,.strategy-card__image,.resource-card__image,.story-card__image,.achievement-visual)::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px 2px #ffffff88,inset 0 0 0 1px #ffffff30;background:linear-gradient(145deg,#ffffff18,transparent 35%);}
+.sample-enquiries{display:grid;gap:12px;padding:12px 0 24px;}.sample-enquiries>div{padding:14px;border-bottom:1px solid var(--color-line);}.sample-enquiries>a{color:var(--color-accent);}
+@media(max-width:700px){.ys-news-features,.achv-rows .editorial-achievement{grid-template-columns:1fr!important;gap:16px!important;}.editorial-achievement:nth-child(even) .achievement-visual{order:0!important;}.ys-featured__row .ys-square{flex:0 0 80%;}}

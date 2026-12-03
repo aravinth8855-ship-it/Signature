@@ -1,0 +1,13 @@
+const fs=require('fs'),assert=require('assert'),vm=require('vm'),path=require('path');
+const root=path.join(__dirname,'../b2b-media-user');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const en=JSON.parse(read('public/i18n/en.json')),ml=JSON.parse(read('public/i18n/ml.json'));
+assert.deepStrictEqual(Object.keys(en).sort(),Object.keys(ml).sort());
+for(const k of Object.keys(en)) assert.deepStrictEqual((en[k].match(/\{\w+\}/g)||[]).sort(),(ml[k].match(/\{\w+\}/g)||[]).sort(),k);
+const source=read('src/i18n/translator.js');
+const fn=source.match(/export function needsTranslation\([\s\S]*?\n\}/)[0].replace('export ','');
+const needs=vm.runInNewContext(source.match(/const (?:TAMIL|MALAYALAM|LATIN)_RE = .*?;/g).join('\n')+'\n'+fn+'\nneedsTranslation');
+for(const [text,target,expected] of [['Business news','ml',true],['வணிக செய்திகள்','ml',true],['ബിസിനസ് വാർത്തകൾ','ml',false],['ബിസിനസ് വാർത്തകൾ','en',true],['ബിസിനസ് വാർത്തകൾ','ta',true],['Business news','en',false],['வணிக செய்திகள்','ta',false],['123','ml',false]]) assert.strictEqual(needs(text,target),expected);
+assert.equal((read('src/components/Header/Header.jsx').match(/option value="ml"/g)||[]).length,3);
+assert(read('src/context/LanguageContext.jsx').includes('fetch(`${base}/i18n/ml.json`'));
+console.log('PASS: Malayalam dictionary keys/placeholders, language detection and three selector locations.');

@@ -1,0 +1,12 @@
+const router=require('express').Router();
+const {Bookmark}=require('../models');
+const {authenticate}=require('../middlewares/auth');
+const asyncHandler=require('../utils/asyncHandler');
+const AppError=require('../utils/AppError');
+const {ok}=require('../utils/response');
+const pathOk=p=>typeof p==='string'&&p.length<=280&&/^\/(stories|strategies|achievements|products|resources|videos|enquiries|community)\/[a-zA-Z0-9_-]+$/.test(p);
+router.use(authenticate);
+router.get('/',asyncHandler(async(req,res)=>ok(res,await Bookmark.findAll({where:{userId:req.user.id},order:[['createdAt','DESC']]}))));
+router.put('/',asyncHandler(async(req,res)=>{const {path,title}=req.body;if(!pathOk(path)||typeof title!=='string'||!title.trim()||title.length>255)throw new AppError('Invalid bookmark',400);await Bookmark.findOrCreate({where:{userId:req.user.id,path},defaults:{title:title.trim()}});return ok(res,null);}));
+router.delete('/',asyncHandler(async(req,res)=>{const {path}=req.body;if(!pathOk(path))throw new AppError('Invalid bookmark',400);await Bookmark.destroy({where:{userId:req.user.id,path}});return ok(res,null);}));
+module.exports=router;

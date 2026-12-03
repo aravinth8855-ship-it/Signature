@@ -1,0 +1,13 @@
+const express = require('express');
+const contentRouter = require('./contentRouter');
+const controller = require('../controllers/enquiryController');
+const rules = require('../middlewares/validators').enquiry;
+const {authenticate,authorize} = require('../middlewares/auth');
+const {validate} = require('../middlewares/validate');
+const {ROLES} = require('../config/constants');
+const router = express.Router();
+const roles = authorize(ROLES.USER,ROLES.BUSINESS_ADMIN,ROLES.SUPER_ADMIN);
+router.get('/my-submissions',authenticate,roles,controller.mySubmissions);
+router.post('/submit',authenticate,roles,validate(rules.create),controller.createFromUser);
+router.use(contentRouter({controller,rules}));
+module.exports = router;

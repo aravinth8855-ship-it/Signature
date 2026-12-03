@@ -1,0 +1,214 @@
+.table-wrap {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table thead th {
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-faint);
+  font-weight: 700;
+  padding: 13px 18px;
+  background: var(--color-surface-sunken);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.data-table tbody td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.87rem;
+  color: var(--color-text);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr {
+  transition: background var(--transition-fast);
+}
+.data-table tbody tr:hover {
+  background: var(--color-surface-sunken);
+}
+
+.data-table .cell-title {
+  font-weight: 600;
+  color: var(--color-navy);
+}
+.data-table .cell-sub {
+  font-size: 0.78rem;
+  color: var(--color-text-faint);
+  margin-top: 2px;
+}
+
+.cell-thumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cell-thumb__img {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--color-surface-sunken);
+  border: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+.cell-thumb__placeholder {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: var(--color-navy-soft);
+  color: var(--color-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.row-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+.table-toolbar__filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.table-toolbar__filters .select {
+  width: auto;
+  min-width: 140px;
+}
+
+/* Desktop table / mobile card list swap */
+.responsive-list .data-table {
+  display: table;
+}
+.card-list {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .responsive-list .data-table {
+    display: none;
+  }
+  .card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+  }
+}
+
+.item-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.item-card__top {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+.item-card__top > .cell-thumb__img,
+.item-card__top > .cell-thumb__placeholder,
+.item-card__top > .avatar-chip__circle {
+  flex-shrink: 0;
+}
+/* min-width: 0 lets a long title wrap instead of pushing the badge out of the card */
+.item-card__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.item-card__badge {
+  margin-top: 8px;
+}
+.item-card__title,
+.item-card__meta {
+  overflow-wrap: anywhere;
+}
+.item-card__title {
+  font-weight: 600;
+  color: var(--color-navy);
+  font-size: 0.92rem;
+  margin-bottom: 3px;
+}
+.item-card__meta {
+  font-size: 0.78rem;
+  color: var(--color-text-faint);
+}
+.item-card__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  padding: 6px 0;
+  border-top: 1px dashed var(--color-border);
+}
+.item-card__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.table-scroll .data-table {
+  min-width: 460px;
+}
+
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-top: 1px solid var(--color-border);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pagination-bar__info {
+  font-size: 0.8rem;
+  color: var(--color-text-faint);
+}
+.pagination-bar__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pagination-bar__page {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  padding: 0 6px;
+}

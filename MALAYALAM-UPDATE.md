@@ -1,0 +1,4 @@
+# Malayalam update
+Public website: English / Tamil / Malayalam selector, saved language preference, static Malayalam UI dictionary, existing section translation queue and browser cache, Malayalam typography and dates. Existing English-only navigation/footer/auth labels are retained. Admin panel, backend, database schema, translation provider and business profile language field are unchanged. Existing manual Tamil story fields are retained. Dynamic translations still depend on the configured provider (or existing unofficial Google endpoint). Some previously hardcoded English labels remain English. No database migration is required.
+
+Checks: node tests/malayalam-smoke.cjs; node tests/corrections-20261130-smoke.cjs; node tests/subscribers-smoke.cjs. Changed JS/JSX parsed successfully. Full browser/build and live API checks were not run in this environment. Use existing startup instructions and verify all three languages on desktop/mobile.
